@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>黄金矿工：对抗版</title>
+  </head>
+  <body>
+    <main class="game" data-menu aria-label="黄金矿工对抗版">
+      <section class="start-screen" aria-labelledby="start-title">
+        <canvas data-title-desert aria-hidden="true"></canvas>
+        <h1 id="start-title">黄金矿工 <span>对抗版</span></h1>
+        <div class="start-menu">
+          <div class="match-search">
+            <button class="gold-match" data-match-go type="button">
+              <canvas width="320" height="265" aria-hidden="true"></canvas>
+              <span><b data-match-label>开始匹配</b><i data-match-dots aria-hidden="true"></i></span>
+            </button>
+            <button class="match-cancel" data-match-cancel type="button" hidden>取消匹配</button>
+          </div>
+          <div class="start-actions">
+            <button class="pressable start-audio" type="button" disabled>音效</button>
+            <button class="pressable start-settings" data-settings-open type="button">设置</button>
+            <button class="pressable start-challenge" type="button" disabled>三连挑战</button>
+          </div>
+        </div>
+        <nav class="start-modes" aria-label="其他对局方式">
+          <button type="button" data-open-room>房间联机</button>
+          <button type="button" data-local-play>本地双人</button>
+          <p data-match-status role="status"></p>
+        </nav>
+        <dialog class="result-panel settings-panel room-panel" data-room-panel aria-labelledby="room-title">
+          <h2 id="room-title">房间联机</h2>
+          <form data-room-join>
+            <label>房间码 <input name="code" maxlength="6" pattern="[2-9A-HJ-NP-Z]{6}" autocomplete="off" autocapitalize="characters" required></label>
+            <button class="pressable" type="submit">加入房间</button>
+            <button class="pressable" data-create-room type="button">创建房间</button>
+            <button data-close-room type="button">返回</button>
+          </form>
+        </dialog>
+        <dialog class="result-panel settings-panel" data-settings-panel aria-labelledby="settings-title">
+          <h2 id="settings-title">设置</h2>
+          <form method="dialog">
+            <label><input type="checkbox" data-scenery-motion checked> 环境动效</label>
+            <button class="pressable" type="submit">完成</button>
+          </form>
+        </dialog>
+      </section>
+      <div id="game-canvas" aria-hidden="true"></div>
+      <div id="player-views"></div>
+      <div id="scene-wipe" aria-hidden="true"></div>
+      <aside class="online-bar" hidden>
+        <button type="button" data-leave-online>离开房间</button>
+        <p data-connection-status role="status"></p>
+      </aside>
+      <button id="test-skip" class="test-skip pressable" type="button" hidden>跳过阶段 · 测试</button>
+      <div id="placement-ghost" class="placement-ghost" aria-hidden="true" hidden></div>
+      <div id="rival-placement-ghost" class="placement-ghost rival-placement-ghost" aria-hidden="true" hidden></div>
+      <div id="item-tooltip" class="item-tooltip" popover="manual" role="tooltip"><strong></strong><span></span></div>
+      <template id="player-hud">
+        <section class="player-view">
+          <section class="match-lobby" aria-label="赛前对阵">
+            <h1 aria-live="polite">匹配成功</h1>
+            <section class="lobby-player" data-seat="p1" aria-label="P1">
+              <h2><b>P1</b><span></span></h2>
+              <div class="lobby-portrait" aria-hidden="true"><canvas width="512" height="512"></canvas></div>
+            </section>
+            <strong class="lobby-versus" aria-label="对阵">VS</strong>
+            <span class="lobby-impact" aria-hidden="true"></span>
+            <section class="lobby-player" data-seat="p2" aria-label="P2">
+              <h2><b>P2</b><span></span></h2>
+              <div class="lobby-portrait" aria-hidden="true"><canvas width="512" height="512"></canvas></div>
+            </section>
+            <p class="lobby-rule">三轮对抗 · 剩余现金多的一方获胜</p>
+          </section>
+          <div class="flash-screen" data-flash-screen aria-hidden="true" hidden></div>
+          <canvas class="flash-ghost" data-flash-ghost aria-hidden="true" hidden></canvas>
+          <header class="player-hud">
+            <div class="player-card"><strong data-player-label></strong><span data-role></span></div>
+            <div class="cash-counter" aria-label="现金"><span aria-hidden="true">$</span> <span data-cash></span></div>
+          </header>
+          <div class="phase-card">
+            <div class="phase-caption"><span data-round></span><span data-phase></span></div>
+            <strong data-time></strong>
+            <span class="watch-bonus" data-watch-bonus role="status"></span>
+            <span class="curse-loss" data-curse-loss role="status"></span>
+          </div>
+          <aside class="inventory-rail" aria-label="道具栏" data-inventory-rail hidden>
+            <div class="inventory-heading"><span data-inventory-title>道具栏</span></div>
+            <ul data-inventory-list></ul>
+            <p class="inventory-empty" data-no-obstacles hidden>暂无可用道具</p>
+          </aside>
+          <ul class="passive-items" aria-label="持有的被动道具" data-passives hidden></ul>
+          <div class="mine-rewards" data-rewards role="status"></div>
+          <button class="miner-grip" data-miner-grip type="button" aria-label="按住拖动矿工，或用左右方向键微调" hidden></button>
+          <span class="shop-you" data-shop-you hidden>我</span>
+          <div class="stage-arrival" data-stage-arrival><strong></strong><span></span></div>
+          <p class="stage-feedback" data-feedback role="status"></p>
+          <p class="keeper-bubble" data-keeper-bubble role="status"></p>
+          <div class="shop-window" data-shelf hidden>
+            <div class="shop-shelf" data-shelf-list></div>
+          </div>
+          <button class="pressable action ready" data-ready type="button" hidden>开始挖矿</button>
+          <button class="pressable action launch" data-launch type="button" hidden><b data-hook-action>放钩</b><span aria-hidden="true">↓</span></button>
+          <button class="pressable shop-end" data-end-shop type="button" hidden>结束商店</button>
+          <button class="pressable shop-refresh" data-refresh-shop type="button" hidden></button>
+          <div class="interlude" data-interlude hidden>
+            <section class="result-panel match-panel" role="dialog">
+                <header class="match-heading">
+                  <p data-match-context></p>
+                  <h1 data-result-title>本局结束</h1>
+                </header>
+                <div class="result-body">
+                  <p data-result-miner></p>
+                  <output class="interlude-value" data-result-cash hidden></output>
+                  <section class="round-opening" data-round-opening hidden>
+                    <div class="opening-grants" data-opening-grants hidden>
+                      <div><b data-result-seat="p1">P1 <span>开局道具</span></b><div class="grant-grid" data-grant="p1"></div></div>
+                      <div><b data-result-seat="p2">P2 <span>开局道具</span></b><div class="grant-grid" data-grant="p2"></div></div>
+                    </div>
+                    <div class="score-cards guess-hands" data-opening-hands>
+                      <div class="score-card" data-score-card="p1">
+                        <div class="score-header"><b data-result-seat="p1">P1</b></div>
+                        <div class="hand-art" data-hand-art aria-hidden="true"></div><small data-hand-name></small>
+                        <span class="first-stamp" hidden>先手</span>
+                      </div>
+                      <div class="score-card" data-score-card="p2">
+                        <div class="score-header"><b data-result-seat="p2">P2</b></div>
+                        <div class="hand-art" data-hand-art aria-hidden="true"></div><small data-hand-name></small>
+                        <span class="first-stamp" hidden>先手</span>
+                      </div>
+                    </div>
+                  </section>
+                  <div class="score-cards" data-result-scores hidden>
+                    <div class="score-card" data-score-card="p1">
+                      <div class="score-header"><b data-result-seat="p1">P1</b> <span data-score-label></span></div>
+                      <output data-score-value></output>
+                    </div>
+                    <div class="score-card" data-score-card="p2">
+                      <div class="score-header"><b data-result-seat="p2">P2</b> <span data-score-label></span></div>
+                      <output data-score-value></output>
+                    </div>
+                  </div>
+                  <button class="pressable restart" data-restart type="button">继续</button>
+                </div>
+            </section>
+          </div>
+        </section>
+      </template>
+    </main>
+    <dialog id="orientation-notice" class="orientation-notice" aria-label="请横屏游玩">
+      <section data-orientation-player="p1"><h1>请横屏游玩</h1><p>P1（我） · 旋转后继续</p></section>
+      <section data-orientation-player="p2"><h1>请横屏游玩</h1><p>P2（我） · 旋转后继续</p></section>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

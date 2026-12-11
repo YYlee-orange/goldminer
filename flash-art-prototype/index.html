@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>黄金矿工 · 美术测试</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="art.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game" aria-labelledby="title">
+    <div class="stage" id="stage">
+      <canvas id="mine" role="img" aria-label="卡通矿场剖面。矿工站在绞盘斜后方摇动手柄，金属钩爪在地层中摆动。"></canvas>
+    </div>
+
+    <header class="title-block">
+      <h1 id="title">黄金矿工</h1>
+      <p>美术测试原型</p>
+    </header>
+
+    <div class="hud">
+      <div class="status-block">
+        <span class="status-label">钩爪状态</span>
+        <output id="status" role="status" aria-live="polite">摆动中</output>
+      </div>
+      <button class="pause pressable" id="pause" type="button" aria-haspopup="dialog" aria-controls="pause-panel" aria-expanded="false">
+        <span class="pause-glyph" aria-hidden="true"></span>
+        <span id="pause-label">暂停</span>
+      </button>
+    </div>
+
+    <dialog id="pause-panel" class="pause-panel" aria-labelledby="pause-title">
+      <h2 id="pause-title">画面已定格</h2>
+      <div class="pause-actions">
+        <button class="resume pressable" id="resume" type="button" autofocus>继续游戏</button>
+      </div>
+    </dialog>
+
+    <div class="instructions">
+      <div class="keys"><kbd>空格</kbd><kbd aria-label="向下箭头">↓</kbd></div>
+      <span>按键或点击矿场放钩</span>
+    </div>
+    <button class="launch pressable" id="launch" type="button" aria-keyshortcuts="Space ArrowDown">
+      <span>放钩</span><span class="launch-glyph" aria-hidden="true">↓</span>
+    </button>
+  </main>
+</body>
+</html>
