@@ -1,6 +1,6 @@
 # 接手基线 · 2026-12-11
 
-**当前可玩范围为 P4 在线双人、同屏双人和 28 种道具。** 根 [package.json](../package.json) 版本为 `0.0.0`。当前目录没有 Git 工作树，包版本无法唯一标识构建。
+**当前可玩范围为 P4 在线双人、同屏双人和 28 种道具。** 源码在 [GitHub 仓库](https://github.com/YYlee-orange/goldminer) 的 `main` 分支，[GitHub Pages](https://yylee-orange.github.io/goldminer/) 从 `gh-pages` 分支发布静态产物。根 [package.json](../package.json) 版本为 `0.0.0`，发布版本可通过各分支提交标识。
 
 ## 可以从正式入口验证的功能
 
